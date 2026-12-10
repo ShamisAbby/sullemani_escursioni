@@ -6,8 +6,8 @@
     @csrf
     <input type="hidden" name="token" value="{{ $token }}">
     <x-admin.input name="email" type="email" label="Email" :value="$email" required />
-    <x-admin.input name="password" type="password" label="New password" required help="At least 10 characters, with upper and lower case letters and numbers." autocomplete="new-password" />
-    <x-admin.input name="password_confirmation" type="password" label="Repeat password" required autocomplete="new-password" />
+    <x-admin.password name="password" label="New password" required help="At least 10 characters, with upper and lower case letters and numbers." autocomplete="new-password" />
+    <x-admin.password name="password_confirmation" label="Repeat password" required autocomplete="new-password" />
     <button class="a-btn a-btn-primary w-full">Save password</button>
 </form>
 @endsection

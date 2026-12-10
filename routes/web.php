@@ -110,6 +110,7 @@ Route::prefix('admin')->name('admin.')->middleware('admin.locale')->group(functi
             Route::get('impostazioni/{group?}', [Admin\SettingController::class, 'edit'])->name('settings.edit');
             Route::put('impostazioni/{group}', [Admin\SettingController::class, 'update'])->name('settings.update');
             Route::post('impostazioni/email/test', [Admin\SettingController::class, 'testEmail'])->name('settings.test-email');
+            Route::post('utenti/{user}/reset-password', [Admin\UserController::class, 'sendPasswordReset'])->middleware('throttle:6,1')->name('users.password-reset');
             Route::resource('utenti', Admin\UserController::class)->except('show')->parameters(['utenti' => 'user'])->names('users');
             Route::get('attivita', [Admin\ActivityLogController::class, 'index'])->name('activity.index');
             Route::get('manutenzione', [Admin\MaintenanceController::class, 'index'])->name('maintenance.index');

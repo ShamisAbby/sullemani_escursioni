@@ -18,6 +18,9 @@
                 <td class="whitespace-nowrap text-right">
                     @unless ($u->isSuperAdmin())
                         <a href="{{ route('admin.users.edit', $u) }}" class="a-btn a-btn-primary a-btn-sm"><x-icon name="pencil" class="size-3.5" /> Edit</a>
+                        @if ($u->is_active && ! $u->is(auth()->user()))
+                            <form method="POST" action="{{ route('admin.users.password-reset', $u) }}" class="inline" data-confirm="Send a password reset email to {{ $u->name }}?" data-confirm-text="They receive a link at {{ $u->email }} to choose a new password. Their current password keeps working until they change it." data-confirm-ok="Send email">@csrf<button class="a-btn a-btn-secondary a-btn-sm" title="Send password reset email"><x-icon name="mail" class="size-3.5" /> Reset password</button></form>
+                        @endif
                         <form method="POST" action="{{ route('admin.users.destroy', $u) }}" class="inline" data-confirm="Delete {{ $u->name }}'s account?" data-confirm-text="They will no longer be able to log in to the admin panel." data-confirm-ok="Delete account">@csrf @method('DELETE')<button class="a-btn a-btn-sm text-rose-600 hover:bg-rose-50">Delete</button></form>
                     @endunless
                 </td>

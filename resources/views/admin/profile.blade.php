@@ -102,21 +102,16 @@
                     <h2 class="a-section-title flex items-center gap-2"><x-icon name="shield" class="size-4 text-lagoon-600" /> Password</h2>
                     <p class="text-xs text-muted">Use at least 10 characters with upper and lower case letters and numbers.</p>
                 </div>
-                <button type="button" class="a-btn a-btn-secondary a-btn-sm" x-show="!open" @click="open = true; $nextTick(() => $refs.current.focus())">Change password</button>
+                <button type="button" class="a-btn a-btn-secondary a-btn-sm" x-show="!open" @click="open = true; $nextTick(() => document.getElementById('current_password')?.focus())">Change password</button>
             </div>
             <form method="POST" action="{{ route('admin.profile.update') }}" class="a-card-pad space-y-4" x-show="open" x-collapse x-cloak>
                 @csrf @method('PUT')
                 <input type="hidden" name="name" value="{{ $user->name }}">
                 <input type="hidden" name="email" value="{{ $user->email }}">
-                <div>
-                    <label for="current_password" class="a-label">Current password</label>
-                    <input id="current_password" x-ref="current" :type="show ? 'text' : 'password'" name="current_password" class="a-input" autocomplete="current-password">
-                    @error('current_password')<p class="a-error">{{ $message }}</p>@enderror
-                </div>
+                <x-admin.password name="current_password" id="current_password" label="Current password" autocomplete="current-password" />
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div>
-                        <label for="password" class="a-label">New password</label>
-                        <input id="password" :type="show ? 'text' : 'password'" name="password" x-model="pw" class="a-input" autocomplete="new-password">
+                        <x-admin.password name="password" id="password" label="New password" x-model="pw" autocomplete="new-password" error-key="__none" />
                         @php $rules = "[pw.length >= 10, /[a-z]/.test(pw) && /[A-Z]/.test(pw), /\\d/.test(pw)]"; @endphp
                         <div class="mt-2 flex gap-1" aria-hidden="true">
                             <template x-for="i in 3"><span class="h-1 flex-1 rounded-full transition-colors" :class="{{ $rules }}.filter(Boolean).length >= i ? ({{ $rules }}.filter(Boolean).length === 3 ? 'bg-emerald-500' : 'bg-amber-400') : 'bg-line'"></span></template>
@@ -128,13 +123,10 @@
                         </ul>
                         @error('password')<p class="a-error">{{ $message }}</p>@enderror
                     </div>
-                    <div>
-                        <label for="password_confirmation" class="a-label">Repeat new password</label>
-                        <input id="password_confirmation" :type="show ? 'text' : 'password'" name="password_confirmation" class="a-input" autocomplete="new-password">
-                    </div>
+                    <x-admin.password name="password_confirmation" id="password_confirmation" label="Repeat new password" autocomplete="new-password" />
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                    <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" x-model="show" class="accent-lagoon-600"> Show passwords</label>
+                    <span class="text-xs text-muted">Use the eye icon to check what you typed.</span>
                     <div class="flex gap-2">
                         <button type="button" class="a-btn a-btn-ghost" @click="open = false; pw = ''">Cancel</button>
                         <button class="a-btn a-btn-primary">Update password</button>

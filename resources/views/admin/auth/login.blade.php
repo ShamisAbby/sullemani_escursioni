@@ -6,7 +6,7 @@
 <form method="POST" action="{{ route('admin.login.attempt') }}" class="space-y-4">
     @csrf
     <x-admin.input name="email" type="email" label="Email" required autofocus autocomplete="username" />
-    <x-admin.input name="password" type="password" label="Password" required autocomplete="current-password" />
+    <x-admin.password name="password" label="Password" required autocomplete="current-password" />
     <label class="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" name="remember" value="1" class="accent-lagoon-600"> Remember me on this device</label>
     <button class="a-btn a-btn-primary w-full py-2.5">Log in</button>
 </form>

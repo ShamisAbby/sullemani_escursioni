@@ -8,8 +8,8 @@
     <div class="a-card a-card-pad space-y-4">
         <x-admin.input name="name" label="Name" :value="$user->name" required />
         <x-admin.input name="email" type="email" label="Email" :value="$user->email" required />
-        <x-admin.input name="password" type="password" :label="$user->exists ? 'New password (leave empty to keep the current one)' : 'Password'" :required="! $user->exists" help="At least 10 characters, with upper and lower case letters and numbers." autocomplete="new-password" />
-        <x-admin.input name="password_confirmation" type="password" label="Repeat password" autocomplete="new-password" />
+        <x-admin.password name="password" :label="$user->exists ? 'New password (leave empty to keep the current one)' : 'Password'" :required="! $user->exists" help="At least 10 characters, with upper and lower case letters and numbers." autocomplete="new-password" />
+        <x-admin.password name="password_confirmation" label="Repeat password" autocomplete="new-password" />
         <x-admin.checkbox name="is_active" label="Active account" :checked="$user->exists ? $user->is_active : true" help="A deactivated account cannot log in." />
         <p class="text-xs text-muted">Role: Administrator. The Super Admin role cannot be assigned here.</p>
     </div>

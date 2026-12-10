@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Support\ActivityLogger;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Password as PasswordBroker;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
@@ -87,6 +88,26 @@ class UserController extends Controller
         ]);
 
         return redirect()->route('admin.users.index')->with('success', 'Administrator updated.');
+    }
+
+    /** Email another administrator a link to choose a new password (the Super Admin never sees it). */
+    public function sendPasswordReset(Request $request, User $user)
+    {
+        abort_if($user->is($request->user()), 403, 'Change your own password in My profile.');
+        if (! $user->is_active) {
+            return back()->with('error', 'This account is deactivated: activate it first, then send the reset email.');
+        }
+
+        $status = PasswordBroker::sendResetLink(['email' => $user->email]);
+        if ($status !== PasswordBroker::RESET_LINK_SENT) {
+            return back()->with('error', $status === PasswordBroker::RESET_THROTTLED
+                ? 'A reset email was sent to '.$user->name.' a moment ago. Please wait a minute before sending another.'
+                : 'The reset email could not be sent ('.__($status).').');
+        }
+
+        ActivityLogger::log('users.password_reset_sent', 'Password reset email sent to '.$user->name, $user);
+
+        return back()->with('success', 'A password reset email was sent to '.$user->email.'. The link is valid for '.config('auth.passwords.users.expire', 60).' minutes.');
     }
 
     public function destroy(Request $request, User $user)

@@ -37,16 +37,9 @@
 
             <div class="grid gap-5 sm:grid-cols-2">
                 <x-admin.input name="mail_username" label="Username (email address)" :value="$suggestUser" placeholder="info@yourdomain.com" autocomplete="off" />
-                <div>
-                    <label for="f_mail_password" class="a-label">Password</label>
-                    <div class="relative" x-data="{ show: false }">
-                        <input id="f_mail_password" :type="show ? 'text' : 'password'" name="mail_password" value="" autocomplete="new-password" class="a-input pr-16"
-                               placeholder="{{ $hasPassword ? '•••••••• saved – leave empty to keep' : 'Mailbox password' }}">
-                        <button type="button" @click="show = !show" class="absolute inset-y-0 right-2 my-auto h-7 rounded-md px-2 text-xs font-medium text-muted hover:bg-canvas hover:text-slate-800" x-text="show ? 'Hide' : 'Show'"></button>
-                    </div>
-                    <p class="a-help">{{ $hasPassword ? 'A password is saved (encrypted). It is never shown again.' : 'Stored encrypted. It is never shown again after saving.' }}</p>
-                    @error('mail_password')<p class="a-error">{{ $message }}</p>@enderror
-                </div>
+                <x-admin.password name="mail_password" label="Password" autocomplete="new-password"
+                    :placeholder="$hasPassword ? '•••••••• saved – leave empty to keep' : 'Mailbox password'"
+                    :help="$hasPassword ? 'A password is saved (encrypted). It is never shown again.' : 'Stored encrypted. It is never shown again after saving.'" />
             </div>
 
             <div class="grid gap-5 sm:grid-cols-2">
