@@ -1,0 +1,20 @@
+# Never uploaded by update.sh (and never deleted on the server)
+/.env
+/.env.backup
+/.git/
+/.claude-tmp/
+/_to_delete/
+/info/
+/docs/
+/tests/
+/node_modules/
+/vendor/
+/deploy/
+/storage/
+/bootstrap/cache/
+/public/storage
+/public/hot
+/build-*.tar.gz
+/*.log
+.DS_Store
+._*

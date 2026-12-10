@@ -1,0 +1,82 @@
+{
+  "_module.esm-CgWkACzf.js": {
+    "file": "assets/module.esm-CgWkACzf.js",
+    "name": "module.esm"
+  },
+  "node_modules/@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2": {
+    "file": "assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2",
+    "src": "node_modules/@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2": {
+    "file": "assets/figtree-latin-wght-normal-D_ZTVpCC.woff2",
+    "src": "node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource/young-serif/files/young-serif-latin-400-normal.woff": {
+    "file": "assets/young-serif-latin-400-normal-D1tz0Z9s.woff",
+    "src": "node_modules/@fontsource/young-serif/files/young-serif-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/young-serif/files/young-serif-latin-400-normal.woff2": {
+    "file": "assets/young-serif-latin-400-normal-DIMmNPI9.woff2",
+    "src": "node_modules/@fontsource/young-serif/files/young-serif-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/young-serif/files/young-serif-latin-ext-400-normal.woff": {
+    "file": "assets/young-serif-latin-ext-400-normal-4arC2Gh9.woff",
+    "src": "node_modules/@fontsource/young-serif/files/young-serif-latin-ext-400-normal.woff"
+  },
+  "node_modules/@fontsource/young-serif/files/young-serif-latin-ext-400-normal.woff2": {
+    "file": "assets/young-serif-latin-ext-400-normal-DzElnxZw.woff2",
+    "src": "node_modules/@fontsource/young-serif/files/young-serif-latin-ext-400-normal.woff2"
+  },
+  "resources/css/admin.css": {
+    "file": "assets/admin-DWK7yXZr.css",
+    "src": "resources/css/admin.css",
+    "isEntry": true,
+    "name": "admin",
+    "names": [
+      "admin.css"
+    ]
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-B_Dg0mHv.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/admin.js": {
+    "file": "assets/admin-kC_jgtXO.js",
+    "name": "admin",
+    "src": "resources/js/admin.js",
+    "isEntry": true,
+    "imports": [
+      "_module.esm-CgWkACzf.js"
+    ],
+    "dynamicImports": [
+      "resources/js/components/rich-text.js",
+      "resources/js/components/world-map.js"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BwRPhaP4.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_module.esm-CgWkACzf.js"
+    ]
+  },
+  "resources/js/components/rich-text.js": {
+    "file": "assets/rich-text-w2yMcBHO.js",
+    "name": "rich-text",
+    "src": "resources/js/components/rich-text.js",
+    "isDynamicEntry": true
+  },
+  "resources/js/components/world-map.js": {
+    "file": "assets/world-map-BfTlmbsP.js",
+    "name": "world-map",
+    "src": "resources/js/components/world-map.js",
+    "isDynamicEntry": true
+  }
+}
